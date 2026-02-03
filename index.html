@@ -1,1 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸福戰情室 - 會考應援 PWA</title>
+    <meta name="theme-color" content="#FFB74D">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary-color: #FFB74D; /* 溫暖的橘色，代表正能量 */
+            --bg-color: #FFF9F2;
+            --text-color: #5D4037;
+        }
+
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 頂部戰情導航 */
+        header {
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .countdown-box {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* 幸福智多星搜尋區 */
+        .search-container {
+            width: 90%;
+            max-width: 500px;
+            margin: 20px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* 學習卡片區 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 90%;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card h3 { margin: 10px 0; font-size: 1rem; }
+        
+        /* 底部校長叮嚀 */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-style: italic;
+            color: #8D6E63;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>幸福戰情室</h2>
+    <div class="countdown-box" id="countdown">距離會考還有 -- 天</div>
+</header>
+
+<div class="search-container">
+    <h3>💡 幸福智多星</h3>
+    <p>遇到難題了嗎？輸入關鍵字尋求支援：</p>
+    <input type="text" id="query" placeholder="例如：理化、心情煩躁...">
+    <button onclick="searchSupport()">搜尋</button>
+    <div id="resultArea" style="margin-top: 15px; font-size: 0.9rem; color: #E65100;"></div>
+</div>
+
+<div class="card-grid">
+    <div class="card" onclick="alert('開啟番茄鐘模式')">
+        <span>⏱️</span>
+        <h3>沉浸學習</h3>
+    </div>
+    <div class="card" onclick="alert('查看錯題本')">
+        <span>📖</span>
+        <h3>錯題回顧</h3>
+    </div>
+    <div class="card" onclick="alert('播放小天使校長錄音')">
+        <span>🎧</span>
+        <h3>暖心音頻</h3>
+    </div>
+    <div class="card" onclick="alert('查看考前大補帖')">
+        <span>🚀</span>
+        <h3>關鍵觀念</h3>
+    </div>
+</div>
+
+<footer>
+    「孩子，你是那一顆飛得慢的衛星，但你會飛得更穩。」
+</footer>
+
+<script>
+    // 1. 倒數計時功能 (假設會考日期是 2026-05-16)
+    function updateCountdown() {
+        const examDate = new Date('2026-05-16').getTime();
+        const now = new Date().getTime();
+        const diff = examDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').innerText = `距離會考還有 ${days} 天`;
+    }
+    updateCountdown();
+
+    // 2. 幸福智多星簡單邏輯
+    function searchSupport() {
+        const q = document.getElementById('query').value;
+        const res = document.getElementById('resultArea');
+        if(q.includes('理化')) {
+            res.innerText = "🔍 找到支援：為您準備了『莫耳濃度秒懂圖解』，已儲存至離線讀取。";
+        } else if(q.includes('煩') || q.includes('壓力')) {
+            res.innerText = "🌸 校長叮嚀：深呼吸 5 秒，世界因你而甜美。聽聽週二的放鬆音頻吧。";
+        } else {
+            res.innerText = "正在為您連結資料庫... 試試輸入『理化』或『心情』";
+        }
+    }
+
+    // 3. 註冊 Service Worker (PWA 核心)
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('戰情室已就緒！', reg))
+                .catch(err => console.log('註冊失敗', err));
+        });
+    }
+</script>
+
+</body>
+</html>
 
